@@ -7,7 +7,8 @@ A beginner-friendly FastAPI project that exposes service information and a servi
 - `GET /api/services` returns the complete list of sample API services.
 - `GET /api/summary` reports total, online and offline services, plus a breakdown by protocol.
 - Interactive API documentation is available through FastAPI's Swagger UI at `/docs`.
-- - `GET /api/services/online` returns only services with an online status.
+- `GET /api/services/online` returns only services with an online status.
+- `POST /api/services` accepts a new service and adds it to the service list.
 
 ## Requirements
 - Python 3.9+

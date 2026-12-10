@@ -1,7 +1,12 @@
-
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI(title="API Dashboard")
+
+class Service(BaseModel):
+    name: str
+    protocol: str
+    status: str
 
 # Sample API data
 services = [
@@ -44,3 +49,10 @@ def get_summary():
         "offline": offline,
         "protocols": protocol_counts
     }
+
+# Add a new API service
+@app.post("/api/services")
+def add_service(service: Service):
+    new_service = service.dict()
+    services.append(new_service)
+    return new_service
