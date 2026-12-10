@@ -19,6 +19,14 @@ def home():
 def get_services():
     return services
 
+# Return only services that are online
+@app.get("/api/services/online")
+def get_online_services():
+    return [
+        service for service in services
+        if service["status"] == "online"
+    ]
+
 @app.get("/api/summary")
 def get_summary():
     online = sum(1 for service in services if service["status"] == "online")
