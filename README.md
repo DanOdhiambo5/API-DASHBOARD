@@ -9,6 +9,8 @@ A beginner-friendly FastAPI project that exposes service information and a servi
 - Interactive API documentation is available through FastAPI's Swagger UI at `/docs`.
 - `GET /api/services/online` returns only services with an online status.
 - `POST /api/services` accepts a new service and adds it to the service list.
+- `GET /api/services/{service_name}` retrieves a service by name.
+- Returns `404 Not Found` when the requested service doesn't exist.
 
 ## Requirements
 - Python 3.9+

@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="API Dashboard")
@@ -31,6 +31,18 @@ def get_online_services():
         service for service in services
         if service["status"] == "online"
     ]
+
+# Find a service by name or return an error
+@app.get("/api/services/{service_name}")
+def get_service(service_name: str):
+    for service in services:
+        if service["name"].lower() == service_name.lower():
+            return service
+
+    raise HTTPException(
+        status_code=404,
+        detail="Service not found"
+    )
 
 @app.get("/api/summary")
 def get_summary():
