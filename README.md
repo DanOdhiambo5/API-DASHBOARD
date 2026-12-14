@@ -11,6 +11,8 @@ A beginner-friendly FastAPI project that exposes service information and a servi
 - `POST /api/services` accepts a new service and adds it to the service list.
 - `GET /api/services/{service_name}` retrieves a service by name.
 - Returns `404 Not Found` when the requested service doesn't exist.
+- Tested all GET and POST endpoints using FastAPI Swagger UI.
+- Verified successful responses and 404 error handling.
 
 ## Requirements
 - Python 3.9+
