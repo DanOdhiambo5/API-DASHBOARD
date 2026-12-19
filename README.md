@@ -4,6 +4,16 @@ A beginner-friendly REST API built with **Python and FastAPI** to manage a list 
 
 This project demonstrates API development fundamentals, including GET and POST requests, data filtering, request validation, error handling, and endpoint testing.
 
+## 📸 API Documentation Preview
+
+The API provides interactive documentation through Swagger UI.
+
+![API Dashboard Swagger UI](api-dashboard.png.png)
+
+To explore the API locally, run the application and visit:
+
+http://127.0.0.1:8000/docs
+
 ## Features
 
 - Welcome endpoint with a simple API message.
